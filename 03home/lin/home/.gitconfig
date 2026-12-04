@@ -62,6 +62,8 @@
     shc = stash clear
     shs = stash show
     shsp = stash show -p
+    si = switch
+    sic = switch -c
     st = status
     sub = submodule
     subu = !git submodule sync && git submodule update --remote --recursive
