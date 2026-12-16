@@ -1,7 +1,20 @@
 #!/usr/bin/env bash
 
 install() {
-    sudo apt-get install -y zsh
+    local pkg_mgr
+    if command -v dnf >/dev/null 2>&1; then
+        pkg_mgr=dnf
+    elif command -v apt-get >/dev/null 2>&1; then
+        pkg_mgr=apt-get
+    else
+        echo "error: neither dnf nor apt-get found. unsupported distribution." >&2
+        exit 1
+    fi
+
+    if ! sudo "$pkg_mgr" install -y zsh; then
+        echo "error: failed to install zsh with $pkg_mgr." >&2
+        exit 1
+    fi
 
     rsync -av ./home/ ~
     
@@ -24,8 +37,9 @@ install() {
 
     # file mode
     chown -R $(id -un): ~/.*.cust ~/.*.conf ~/.gitconfig ~/.p10k.zsh ~/.zshrc
-    chmod -R 600 ~/.*.cust ~/.gitconfig ~/.p10k.zsh ~/.zshrc 
-    chmod -R 700 ~/.cust ~/.ssh ~/.swutil ~/.cache ~/.config
+    chmod -R 600 ~/.*.cust ~/.gitconfig ~/.p10k.zsh ~/.zshrc ~/.ssh
+    chmod a+X ~/.ssh
+    chmod -R 700 ~/.cust ~/.swutil ~/.cache ~/.config
     rm -f ~/.*~
 
     chsh -s $(which zsh)
