@@ -38,7 +38,7 @@ install() {
     # file mode
     chown -R $(id -un): ~/.*.cust ~/.*.conf ~/.gitconfig ~/.p10k.zsh ~/.zshrc
     chmod -R 600 ~/.*.cust ~/.gitconfig ~/.p10k.zsh ~/.zshrc ~/.ssh
-    chmod a+X ~/.ssh
+    chmod +X ~/.ssh
     chmod -R 700 ~/.cust ~/.swutil ~/.cache ~/.config
     rm -f ~/.*~
 
