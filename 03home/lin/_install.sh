@@ -2,9 +2,9 @@
 
 install() {
     local pkg_mgr
-    if command -v dnf >/dev/null 2>&1; then
+    if command -v dnf &>/dev/null; then
         pkg_mgr=dnf
-    elif command -v apt-get >/dev/null 2>&1; then
+    elif command -v apt-get &>/dev/null; then
         pkg_mgr=apt-get
     else
         echo "error: neither dnf nor apt-get found. unsupported distribution." >&2
